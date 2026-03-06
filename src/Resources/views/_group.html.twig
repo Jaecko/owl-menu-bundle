@@ -1,0 +1,35 @@
+{# @var group \OwlConcept\MenuBundle\Model\MenuGroup #}
+{% set prefix = owl_menu_prefix() %}
+
+<li class="{{ prefix }}__group{% if group.isActive() %} {{ prefix }}__group--active{% endif %}"
+    data-menu-group="{{ group.key }}">
+
+    <button type="button"
+            class="{{ prefix }}__group-toggle"
+            aria-expanded="{{ group.isCollapsed() ? 'false' : 'true' }}"
+            aria-controls="{{ prefix }}-sublist-{{ group.key }}">
+
+        {% if group.hasIcon() %}
+            <span class="{{ prefix }}__icon">
+                {{ owl_menu_icon(group.icon) }}
+            </span>
+        {% endif %}
+
+        <span class="{{ prefix }}__label">{{ group.label }}</span>
+
+        <span class="{{ prefix }}__chevron">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z"/>
+            </svg>
+        </span>
+    </button>
+
+    <ul class="{{ prefix }}__sublist{% if group.isCollapsed() %} {{ prefix }}__sublist--collapsed{% endif %}"
+        id="{{ prefix }}-sublist-{{ group.key }}"
+        role="list">
+
+        {% for child in group.items %}
+            {% include '@OwlMenu/_item.html.twig' with { item: child } %}
+        {% endfor %}
+    </ul>
+</li>

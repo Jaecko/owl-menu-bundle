@@ -1,0 +1,31 @@
+services:
+    owl_menu.service:
+        class: OwlConcept\MenuBundle\Service\MenuService
+        arguments:
+            $requestStack: '@request_stack'
+            $authorizationChecker: '@security.authorization_checker'
+            $activeDetection: '%owl_menu.active_detection%'
+            $iconPrefix: '%owl_menu.icon_prefix%'
+        public: true
+
+    OwlConcept\MenuBundle\Service\MenuService:
+        alias: owl_menu.service
+
+    owl_menu.builder:
+        class: OwlConcept\MenuBundle\Builder\MenuBuilder
+        arguments:
+            $menuService: '@owl_menu.service'
+            $cssClassPrefix: '%owl_menu.css_class_prefix%'
+        public: true
+
+    OwlConcept\MenuBundle\Builder\MenuBuilder:
+        alias: owl_menu.builder
+
+    owl_menu.twig_extension:
+        class: OwlConcept\MenuBundle\Twig\OwlMenuTwigExtension
+        arguments:
+            $menuService: '@owl_menu.service'
+            $collapseStorage: '%owl_menu.collapse_storage%'
+            $cssClassPrefix: '%owl_menu.css_class_prefix%'
+        tags:
+            - { name: twig.extension }

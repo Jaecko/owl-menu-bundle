@@ -1,0 +1,34 @@
+{# @var item \OwlConcept\MenuBundle\Model\MenuItem #}
+{% set prefix = owl_menu_prefix() %}
+
+{% if item.dividerBefore %}
+    <li class="{{ prefix }}__divider" role="separator"></li>
+{% endif %}
+
+<li class="{{ prefix }}__item{% if item.isActive() %} {{ prefix }}__item--active{% endif %}{% if item.cssClass %} {{ item.cssClass }}{% endif %}"
+    data-menu-key="{{ item.key }}">
+    <a href="{{ item.url }}"
+       class="{{ prefix }}__link"
+       {% if item.isActive() %}aria-current="page"{% endif %}
+       {% if item.target %}target="{{ item.target }}"{% endif %}
+       {% if collapsed is defined and collapsed %}title="{{ item.label }}"{% endif %}>
+
+        {% if item.hasIcon() %}
+            <span class="{{ prefix }}__icon">
+                {{ owl_menu_icon(item.icon) }}
+            </span>
+        {% endif %}
+
+        <span class="{{ prefix }}__label">{{ item.label }}</span>
+
+        {% if item.hasBadge() %}
+            <span class="{{ prefix }}__badge{% if item.badgeColor %} {{ prefix }}__badge--{{ item.badgeColor }}{% endif %}">
+                {{ item.badge }}
+            </span>
+        {% endif %}
+    </a>
+</li>
+
+{% if item.dividerAfter %}
+    <li class="{{ prefix }}__divider" role="separator"></li>
+{% endif %}

@@ -1,0 +1,27 @@
+{
+    "name": "owl-concept/menu-bundle",
+    "description": "Bundle Symfony pour la navigation dynamique — sidebar repliable, topbar, breadcrumbs, groupes accordion, badges, icônes, filtrage par rôles, détection active automatique.",
+    "type": "symfony-bundle",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "symfony/framework-bundle": "^6.4 || ^7.0",
+        "symfony/twig-bundle": "^6.4 || ^7.0",
+        "symfony/security-bundle": "^6.4 || ^7.0",
+        "twig/twig": "^3.0"
+    },
+    "suggest": {
+        "owl-concept/theme-bundle": "Pour utiliser les variables CSS du thème OWL dans la sidebar",
+        "owl-concept/settings-bundle": "Pour persister la préférence sidebar_collapsed via owl-settings"
+    },
+    "autoload": {
+        "psr-4": {
+            "OwlConcept\\MenuBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "symfony": {
+            "require": "^6.4 || ^7.0"
+        }
+    }
+}

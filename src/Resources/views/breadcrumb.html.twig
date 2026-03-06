@@ -1,0 +1,27 @@
+{# @var menu \OwlConcept\MenuBundle\Model\MenuView #}
+{% set prefix = menu.cssClassPrefix %}
+{% set crumbs = menu.getBreadcrumb() %}
+
+{% if crumbs|length > 0 %}
+<nav class="{{ prefix }}-breadcrumb" aria-label="Breadcrumb">
+    <ol class="{{ prefix }}-breadcrumb__list">
+        {% for crumb in crumbs %}
+            {% if not loop.last %}
+                <li class="{{ prefix }}-breadcrumb__item">
+                    {% if crumb.url %}
+                        <a href="{{ crumb.url }}" class="{{ prefix }}-breadcrumb__link">{{ crumb.label }}</a>
+                    {% else %}
+                        <span class="{{ prefix }}-breadcrumb__text">{{ crumb.label }}</span>
+                    {% endif %}
+                    <span class="{{ prefix }}-breadcrumb__separator" aria-hidden="true">/</span>
+                </li>
+            {% else %}
+                <li class="{{ prefix }}-breadcrumb__item {{ prefix }}-breadcrumb__item--current"
+                    aria-current="page">
+                    <span class="{{ prefix }}-breadcrumb__text">{{ crumb.label }}</span>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ol>
+</nav>
+{% endif %}

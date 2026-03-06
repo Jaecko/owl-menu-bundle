@@ -1,0 +1,79 @@
+{# @var menu \OwlConcept\MenuBundle\Model\MenuView #}
+{% set prefix = menu.cssClassPrefix %}
+
+{# Anti-flash: read localStorage before first paint #}
+{% if menu.collapsible %}
+<script>
+(function(){
+    var key = 'owl-menu-collapsed-{{ menu.id }}';
+    if (localStorage.getItem(key) === '1') {
+        document.documentElement.classList.add('{{ prefix }}--collapsed');
+    }
+})();
+</script>
+{% endif %}
+
+{# Mobile burger button #}
+<button type="button"
+        class="{{ prefix }}__burger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        data-owl-menu-burger="{{ menu.id }}">
+    <span class="{{ prefix }}__burger-line"></span>
+    <span class="{{ prefix }}__burger-line"></span>
+    <span class="{{ prefix }}__burger-line"></span>
+</button>
+
+{# Mobile overlay #}
+<div class="{{ prefix }}__overlay" data-owl-menu-overlay="{{ menu.id }}"></div>
+
+{# Sidebar #}
+<aside class="{{ prefix }}"
+       data-owl-menu-sidebar="{{ menu.id }}"
+       data-owl-menu-config='{{ menu.getJsonConfig()|raw }}'
+       role="navigation"
+       aria-label="Main navigation">
+
+    {% if menu.collapsible %}
+    <div class="{{ prefix }}__header">
+        <button type="button"
+                class="{{ prefix }}__collapse-toggle"
+                aria-label="Collapse sidebar"
+                data-owl-menu-toggle="{{ menu.id }}">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M3 3h14v2H3V3zm0 4h10v2H3V7zm0 4h14v2H3v-2zm0 4h10v2H3v-2z"/>
+            </svg>
+        </button>
+    </div>
+    {% endif %}
+
+    {# Main navigation items #}
+    <nav class="{{ prefix }}__nav">
+        <ul class="{{ prefix }}__list" role="list">
+            {% for item in menu.getMainItems() %}
+                {% if item == 'divider' %}
+                    <li class="{{ prefix }}__divider" role="separator"></li>
+                {% elseif item.items is defined %}
+                    {% include '@OwlMenu/_group.html.twig' with { group: item } %}
+                {% else %}
+                    {% include '@OwlMenu/_item.html.twig' with { item: item } %}
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </nav>
+
+    {# Bottom items (settings, logout, etc.) #}
+    {% if menu.hasBottomItems() %}
+    <div class="{{ prefix }}__bottom">
+        <ul class="{{ prefix }}__list" role="list">
+            {% for item in menu.getBottomItems() %}
+                {% if item.items is defined %}
+                    {% include '@OwlMenu/_group.html.twig' with { group: item } %}
+                {% else %}
+                    {% include '@OwlMenu/_item.html.twig' with { item: item } %}
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</aside>

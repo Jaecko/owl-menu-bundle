@@ -1,0 +1,80 @@
+{# @var menu \OwlConcept\MenuBundle\Model\MenuView #}
+{% set prefix = menu.cssClassPrefix %}
+
+<nav class="{{ prefix }}-topbar"
+     data-owl-menu-topbar="{{ menu.id }}"
+     role="navigation"
+     aria-label="Top navigation">
+
+    <ul class="{{ prefix }}-topbar__list" role="menubar">
+        {% for item in menu.getMainItems() %}
+            {% if item == 'divider' %}
+                <li class="{{ prefix }}-topbar__divider" role="separator"></li>
+
+            {% elseif item.items is defined %}
+                {# Group → dropdown #}
+                <li class="{{ prefix }}-topbar__dropdown{% if item.isActive() %} {{ prefix }}-topbar__dropdown--active{% endif %}"
+                    data-menu-group="{{ item.key }}"
+                    role="none">
+
+                    <button type="button"
+                            class="{{ prefix }}-topbar__dropdown-toggle"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            role="menuitem">
+                        {% if item.hasIcon() %}
+                            <span class="{{ prefix }}__icon">{{ owl_menu_icon(item.icon) }}</span>
+                        {% endif %}
+                        <span>{{ item.label }}</span>
+                        <span class="{{ prefix }}__chevron">
+                            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <ul class="{{ prefix }}-topbar__dropdown-menu" role="menu">
+                        {% for child in item.items %}
+                            <li role="none">
+                                <a href="{{ child.url }}"
+                                   class="{{ prefix }}-topbar__dropdown-item{% if child.isActive() %} {{ prefix }}-topbar__dropdown-item--active{% endif %}"
+                                   role="menuitem"
+                                   {% if child.isActive() %}aria-current="page"{% endif %}
+                                   {% if child.target %}target="{{ child.target }}"{% endif %}>
+
+                                    {% if child.hasIcon() %}
+                                        <span class="{{ prefix }}__icon">{{ owl_menu_icon(child.icon) }}</span>
+                                    {% endif %}
+                                    <span>{{ child.label }}</span>
+                                    {% if child.hasBadge() %}
+                                        <span class="{{ prefix }}__badge">{{ child.badge }}</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+
+            {% else %}
+                {# Simple item #}
+                <li class="{{ prefix }}-topbar__item{% if item.isActive() %} {{ prefix }}-topbar__item--active{% endif %}"
+                    role="none">
+                    <a href="{{ item.url }}"
+                       class="{{ prefix }}-topbar__link"
+                       role="menuitem"
+                       {% if item.isActive() %}aria-current="page"{% endif %}
+                       {% if item.target %}target="{{ item.target }}"{% endif %}>
+
+                        {% if item.hasIcon() %}
+                            <span class="{{ prefix }}__icon">{{ owl_menu_icon(item.icon) }}</span>
+                        {% endif %}
+                        <span>{{ item.label }}</span>
+                        {% if item.hasBadge() %}
+                            <span class="{{ prefix }}__badge">{{ item.badge }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</nav>
